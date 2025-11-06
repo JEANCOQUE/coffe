@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>colcaffe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fafafa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            margin-top: 30px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #46c2d3;
+            padding: 8px;
+        }
+        th {
+            background-color: #fffbfb;
+        }
+        .totales {
+            font-weight: bold;
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+<script>
+
+    let supervisor = prompt("Ingrese el nombre del supervisor:");
+    let lotes = [];
+    let continuar;
+
+    do {
+
+        let tipoCafe = parseInt(prompt(
+            "Seleccione el tipo de café:\n" +
+            "1. Suave Tradicional\n" +
+            "2. Intenso\n" +
+            "3. Exportación\n" +
+            "4. Orgánico\n" +
+            "5. Premium Especial"
+        ));
+
+        let nombreCafe = "";
+        let costoKg = 0;
+
+        switch (tipoCafe) {
+            case 1:
+                nombreCafe = "Suave Tradicional";
+                costoKg = 8000;
+                break;
+            case 2:
+                nombreCafe = "Intenso";
+                costoKg = 9000;
+                break;
+            case 3:
+                nombreCafe = "Exportación";
+                costoKg = 12000;
+                break;
+            case 4:
+                nombreCafe = "Orgánico";
+                costoKg = 13500;
+                break;
+            case 5:
+                nombreCafe = "Premium Especial";
+                costoKg = 15000;
+                break;
+            default:
+                alert("Tipo de café no válido. Se omitirá este lote.");
+                continue;
+        }
+
+        let kilos = parseFloat(prompt("Ingrese la cantidad de kilos procesados:"));
+        let defecto = parseFloat(prompt("Ingrese el porcentaje de granos defectuosos (%):"));
+
+        let calidad = "";
+        if (defecto < 2) calidad = "Calidad excelente";
+        else if (defecto < 5) calidad = "Buena calidad";
+        else if (defecto < 8) calidad = "Aceptable";
+        else if (defecto < 10) calidad = "Deficiente";
+        else calidad = "Rechazado";
+
+        let costoLote = kilos * costoKg;
+
+        lotes.push({
+            tipo: nombreCafe,
+            kilos: kilos,
+            defecto: defecto,
+            calidad: calidad,
+            costo: costoLote
+        });
+
+        continuar = prompt("¿Desea ingresar otro lote? (si/no)").toLowerCase();
+    } while (continuar === "si");
+
+    document.write(`<h2>Empresa Colcaffe S.A.S.</h2>`);
+    document.write(`<p><b>Supervisor:</b> ${supervisor}</p>`);
+
+    document.write("<table>");
+    document.write(`
+        <tr>
+            <th>Lote</th>
+            <th>Tipo de Café</th>
+            <th>Kilos</th>
+            <th>% Defectuosos</th>
+            <th>Calidad</th>
+            <th>Costo Lote</th>
+        </tr>
+    `);
+
+    let totalKilos = 0;
+    let totalDefectuosos = 0;
+    let totalCosto = 0;
+
+    for (let i = 0; i < lotes.length; i++) {
+        let lote = lotes[i];
+        let kilosDefectuosos = lote.kilos * (lote.defecto / 100);
+
+        totalKilos += lote.kilos;
+        totalDefectuosos += kilosDefectuosos;
+        totalCosto += lote.costo;
+
+        document.write(`
+            <tr>
+                <td>${i + 1}</td>
+                <td>${lote.tipo}</td>
+                <td>${lote.kilos}</td>
+                <td>${lote.defecto}%</td>
+                <td>${lote.calidad}</td>
+                <td>$${lote.costo.toLocaleString()}</td>
+            </tr>
+        `);
+    }
+
+    let porcentajeDefectuosos = (totalDefectuosos / totalKilos) * 100;
+
+    document.write(`
+        <tr class="totales">
+            <td colspan="2">Totales</td>
+            <td>${totalKilos}</td>
+            <td>${porcentajeDefectuosos.toFixed(1)}%</td>
+            <td>${totalDefectuosos.toFixed(1)} kg defectuosos</td>
+            <td>$${totalCosto.toLocaleString()}</td> 
+        </tr>
+    `);
+
+    document.write("</table>");
+</script>
+</body>
+</html>
